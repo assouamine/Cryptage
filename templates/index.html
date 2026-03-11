@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Application de chiffrement et déchiffrement — Cryptage Assou Amine." />
+  <title>Cryptage Assou Amine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ─────────── animated grid background ─────────── -->
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- ─────────── main container ─────────── -->
+  <div class="container">
+
+    <!-- header -->
+    <header class="header">
+      <div>
+        <h1>Cryptage Assou Amine</h1>
+        <p class="subtitle">Chiffrement & Déchiffrement — César / Vernam / Vigenère</p>
+      </div>
+    </header>
+
+    <!-- ─── main layout: side nav + main output ─── -->
+    <main class="layout">
+      <!-- side nav / controls -->
+      <aside class="side-nav card" id="side-nav">
+        <!-- algorithm selector -->
+        <fieldset class="field-group" id="algo-group">
+          <legend>Algorithme</legend>
+          <div class="toggle-bar">
+            <button type="button" class="toggle-btn active" data-algo="cesar" id="btn-cesar">César</button>
+            <button type="button" class="toggle-btn" data-algo="vernam" id="btn-vernam">Vernam</button>
+            <button type="button" class="toggle-btn" data-algo="vigenere" id="btn-vigenere">Vigenère</button>
+          </div>
+        </fieldset>
+
+        <!-- action selector -->
+        <fieldset class="field-group" id="action-group">
+          <legend>Action</legend>
+          <div class="toggle-bar">
+            <button type="button" class="toggle-btn active" data-action="chiffrement" id="btn-encrypt">Chiffrement</button>
+            <button type="button" class="toggle-btn" data-action="dechiffrement" id="btn-decrypt">Déchiffrement</button>
+          </div>
+        </fieldset>
+
+        <!-- text input -->
+        <div class="field-group">
+          <label for="input-text">Texte <span class="hint">(lettres A-Z uniquement)</span></label>
+          <textarea id="input-text" rows="5" placeholder="Entrez votre texte ici..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- key input -->
+        <div class="field-group">
+          <label for="input-key">
+            Clé
+            <span class="hint" id="key-hint">(nombre entier)</span>
+          </label>
+          <input type="text" id="input-key" placeholder="Entrez la clé..." spellcheck="false" autocomplete="off" />
+        </div>
+
+        <!-- run button -->
+        <button type="button" class="btn-run" id="btn-run">
+          <span class="btn-label">Exécuter</span>
+          <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- error -->
+        <p class="error-msg" id="error-msg"></p>
+      </aside>
+
+      <!-- main output area -->
+      <section class="main-output card" id="main-card">
+        <div class="output-header">
+          <h2>Résultat</h2>
+          <p class="output-subtitle">Le texte chiffré ou déchiffré s’affichera ici.</p>
+        </div>
+
+        <div class="result-box hidden" id="result-box">
+          <span class="result-label">Résultat</span>
+          <div class="result-value" id="result-value"></div>
+          <button type="button" class="btn-copy" id="btn-copy" title="Copier">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="6" y="6" width="10" height="10" rx="2" stroke="#000" stroke-width="1.5"/>
+              <path d="M12 6V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="#000" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="output-placeholder" id="output-placeholder">
+          <p>Saisissez un texte et une clé dans le panneau de gauche, puis cliquez sur <strong>Exécuter</strong> pour voir le résultat ici.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <p>Projet Cryptage Assou Amine &middot; Interface Web</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
